@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="一模冲刺">
+<meta name="theme-color" content="#1B4332">
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>一模冲刺</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F1EB;--card:#fff;--ink:#1C1917;--ink2:#57534E;--ink3:#A8A29E;--line:#E7E3DA;
+  --g0:#0D2B1E;--g1:#1B4332;--g2:#2D6A4F;--g3:#40916C;--g4:#74C69D;--gp:#D8F3DC;
+  --mc:#C05621;--mb:#F59E0B;--mbg:#FFFBEB;
+  --lc:#9D174D;--lb:#EC4899;--lbg:#FDF2F8;
+  --ec:#1E40AF;--eb:#3B82F6;--ebg:#EFF6FF;
+  --pc:#065F46;--pb:#10B981;--pbg:#F0FDF4;
+  --xc:#4C1D95;--xb:#8B5CF6;--xbg:#F5F3FF;
+  --vc:#713F12;--vb:#D97706;--vbg:#FFFBEB;
+  --fc:#7C2D12;--fb:#F97316;--fbg:#FFF7ED;
+  --sh:0 1px 8px rgba(0,0,0,.06);--sh2:0 4px 20px rgba(0,0,0,.11);
+}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(155deg,var(--g0) 0%,var(--g1) 45%,var(--g2) 100%);padding:28px 18px 0;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero::before{width:280px;height:280px;top:-100px;right:-60px}
+.hero::after{width:180px;height:180px;bottom:-70px;left:35%}
+.hi{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.kicker{font-size:9px;letter-spacing:3px;color:#74C69D;font-weight:700;margin-bottom:7px;text-transform:uppercase}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:23px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:5px}
+.hero-sub{font-size:11px;color:#95D5B2;margin-bottom:14px;line-height:1.6}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 11px;font-size:10.5px;font-weight:600;color:#fff;display:flex;align-items:center;gap:4px}
+.badge em{color:var(--gp);font-style:normal}
+.time-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:rgba(0,0,0,.22);border-radius:10px 10px 0 0;padding:11px 13px}
+.ts{display:flex;align-items:flex-start;gap:7px}
+.tsd{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tst{font-size:10px;color:rgba(255,255,255,.85);line-height:1.5}
+.tst span{font-size:9.5px;color:rgba(255,255,255,.5);display:block}
+/* schedule strip */
+.sch-strip{display:flex;gap:0;overflow-x:auto;margin-bottom:14px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.sch-block{display:flex;flex-direction:column;align-items:center;padding:7px 8px;font-size:9px;color:rgba(255,255,255,.75);white-space:nowrap;flex-shrink:0;border-right:1px solid rgba(255,255,255,.1);line-height:1.4}
+.sch-block:last-child{border-right:none}
+.sch-block .sb-time{font-size:8.5px;color:rgba(255,255,255,.5);margin-bottom:2px}
+.sch-block .sb-label{font-weight:700}
+.sch-block.hi-phys{background:rgba(16,185,129,.25)}
+.sch-block.hi-lang{background:rgba(236,72,153,.25)}
+.sch-block.hi-math{background:rgba(245,158,11,.25)}
+.sch-block.hi-eng{background:rgba(59,130,246,.25)}
+.sch-block.hi-vocab{background:rgba(217,119,6,.25)}
+.sch-block.hi-sleep{background:rgba(255,255,255,.06)}
+.sch-block.hi-school{background:rgba(255,255,255,.1)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 13px 60px}
+.slabel{font-size:9px;letter-spacing:2px;color:var(--ink3);font-weight:700;text-transform:uppercase;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--line)}
+/* timetable */
+.tt-btn{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh);transition:all .2s}
+.tt-btn:hover{border-color:var(--g3)}
+.tt-btn .ch{font-size:10px;color:var(--ink3);transition:transform .3s}
+.tt-btn.open .ch{transform:rotate(180deg)}
+.tt-body{display:none;margin-top:7px}
+.tt-body.open{display:block}
+.tt-scroll{overflow-x:auto;border-radius:11px;border:1px solid var(--line);box-shadow:var(--sh)}
+table.tt{border-collapse:collapse;width:100%;min-width:510px;font-size:10.5px}
+table.tt th{background:var(--g1);color:#fff;padding:7px 8px;font-weight:600;text-align:center;white-space:nowrap}
+table.tt td{padding:5px 7px;border:1px solid #EDE9E0;text-align:center;vertical-align:middle;white-space:nowrap}
+table.tt tr:nth-child(even) td{background:#FAFAF7}
+.tp{color:var(--ink3)!important;font-weight:600;background:#F5F3EE!important;font-size:10px}
+.tm{font-weight:600}
+.tm-m{color:var(--mc);background:var(--mbg)!important}
+.tm-l{color:var(--lc);background:var(--lbg)!important}
+.tm-e{color:var(--ec);background:var(--ebg)!important}
+.tm-p{color:var(--pc);background:var(--pbg)!important}
+.tm-t{color:#9A3412;background:#FFF7ED!important;font-size:10px;font-weight:700}
+.tm-o{color:var(--ink3)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.sc{background:var(--card);border-radius:9px;padding:9px 11px;border:1px solid var(--line);box-shadow:var(--sh)}
+.sc-d{font-size:10.5px;font-weight:700;margin-bottom:3px}
+.sc-n{font-size:10px;color:var(--ink2);line-height:1.5}
+.sc-n b{color:var(--g2)}
+/* week tabs */
+.wtabs{display:flex;gap:5px;margin-top:18px}
+.wt{flex:1;padding:9px 4px;border-radius:11px;border:1px solid var(--line);cursor:pointer;font-family:inherit;font-weight:700;font-size:10px;line-height:1.4;transition:all .2s;background:var(--card);color:var(--ink3);box-shadow:var(--sh);text-align:center}
+.wt .ws{font-size:8.5px;font-weight:400;opacity:.7;display:block;margin-top:2px}
+.wt.active{color:#fff;border-color:transparent}
+.wt[data-w="0"].active{background:var(--g1);box-shadow:0 4px 14px rgba(27,67,50,.35)}
+.wt[data-w="1"].active{background:var(--g2);box-shadow:0 4px 14px rgba(45,106,79,.35)}
+.wt[data-w="2"].active{background:var(--g3);box-shadow:0 4px 14px rgba(64,145,108,.35)}
+.wt[data-w="3"].active{background:var(--g4);box-shadow:0 4px 14px rgba(116,198,157,.4)}
+/* week focus */
+.wfocus{background:var(--card);border-radius:11px;padding:11px 13px;margin-top:8px;border-left:4px solid;box-shadow:var(--sh)}
+.wfl{font-size:10px;font-weight:700;margin-bottom:8px}
+.wfg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.wfi{border-radius:8px;padding:5px 9px;font-size:10px;font-weight:500;display:flex;gap:5px;align-items:flex-start;line-height:1.4}
+/* day tabs */
+.dtabs{display:flex;gap:5px;overflow-x:auto;padding:7px 0 3px;margin-top:5px}
+.dtabs::-webkit-scrollbar{height:3px}
+.dtabs::-webkit-scrollbar-thumb{background:var(--gp);border-radius:99px}
+.dt{padding:7px 11px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-family:inherit;font-weight:700;font-size:10.5px;white-space:nowrap;flex-shrink:0;transition:all .2s;background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.dt.we,.dt.fri{background:var(--fbg);color:var(--fc);border-color:#FDDCB5}
+.dt .dd{font-size:9px;font-weight:400;opacity:.7;display:block;margin-top:1px}
+.dt .wtag{font-size:8px;color:#F97316;font-weight:600;display:block;margin-top:1px}
+.dt.active{color:#fff!important;border-color:transparent!important}
+/* banner */
+.banner{border-radius:9px;padding:8px 12px;margin:7px 0 4px;border:1px solid;font-size:10.5px;font-weight:600;line-height:1.5}
+.note-bar{border-radius:7px;padding:6px 11px;margin-bottom:8px;font-size:10px;color:rgba(255,255,255,.85);background:var(--g2);border-left:3px solid var(--g4)}
+/* sessions */
+.sessions{display:flex;flex-direction:column;gap:9px}
+.sb{background:var(--card);border-radius:13px;overflow:hidden;box-shadow:var(--sh);border-left:4px solid;animation:fu .22s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sb:nth-child(2){animation-delay:.05s}.sb:nth-child(3){animation-delay:.1s}.sb:nth-child(4){animation-delay:.15s}.sb:nth-child(5){animation-delay:.2s}.sb:nth-child(6){animation-delay:.25s}
+/* vocab card special */
+.sb.vocab-card{background:linear-gradient(135deg,#FFFBEB 0%,#FEF9C3 100%)}
+.sbh{padding:10px 13px 8px;border-bottom:1px solid #F5F3EE;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sbic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sbm{flex:1}
+.sbtags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px}
+.sbsj{font-size:13px;font-weight:800}
+.tpill{border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700}
+.kpill{background:#F3F0E8;color:var(--ink2);border-radius:999px;padding:2px 8px;font-size:9px;font-weight:600}
+.sbtime{font-size:10px;color:var(--ink3)}
+.sbb{padding:9px 13px 11px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.sbb p{margin-bottom:5px}
+.tipbox{background:#F5F3EE;border-radius:7px;padding:7px 10px;margin-top:7px;font-size:11px;color:var(--ink);border-left:3px solid var(--g3);line-height:1.6}
+.tipbox.vt{border-left-color:var(--vb);background:var(--vbg)}
+/* slot dividers */
+.slot-div{font-size:9px;letter-spacing:1.5px;color:var(--ink3);font-weight:700;text-transform:uppercase;padding:4px 0 2px;display:flex;align-items:center;gap:6px}
+.slot-div::after{content:'';flex:1;height:1px;background:var(--line)}
+/* stats */
+.stats{background:var(--card);border-radius:10px;padding:9px 12px;border:1px solid var(--line);margin-top:9px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stl{font-size:9px;color:var(--ink3);font-weight:700;width:100%;letter-spacing:.5px}
+.sti{display:flex;align-items:center;gap:5px}
+.std{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.stn{font-size:11.5px;font-weight:600}
+.stt{font-size:10.5px;color:var(--ink3)}
+/* week tip */
+.wtip{border-radius:11px;padding:12px 14px;margin-top:9px;border:1px solid}
+.wtl{font-size:10px;font-weight:700;margin-bottom:4px}
+.wtb{font-size:12px;color:var(--ink2);line-height:1.8}
+@media(max-width:440px){
+  .hero h1{font-size:19px}
+  .time-strip{grid-template-columns:1fr}
+  .wfg,.sg{grid-template-columns:1fr}
+}
+
+/* ── COUNTDOWN ── */
+.countdown-bar{
+  background:rgba(0,0,0,.28);
+  border-radius:0 0 12px 12px;
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-bottom:0;
+}
+.cd-label{font-size:9.5px;color:rgba(255,255,255,.6);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.cd-units{display:flex;gap:6px;align-items:center}
+.cd-unit{text-align:center;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 9px;min-width:42px}
+.cd-num{font-size:20px;font-weight:900;color:#fff;line-height:1;display:block}
+.cd-sub{font-size:8.5px;color:rgba(255,255,255,.55);display:block;margin-top:1px}
+.cd-sep{font-size:18px;color:rgba(255,255,255,.3);font-weight:300;margin-bottom:4px}
+.cd-done{font-size:13px;color:var(--g4);font-weight:700;padding:5px 0}
+
+/* ── TODAY BUTTON ── */
+.today-btn{
+  background:var(--g4);color:var(--g0);border:none;border-radius:8px;
+  padding:6px 13px;font-size:11px;font-weight:700;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:opacity .2s;
+}
+.today-btn:hover{opacity:.85}
+
+/* ── PROGRESS RING ── */
+.day-progress{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 13px;background:var(--card);border-radius:10px;border:1px solid var(--line);box-shadow:var(--sh)}
+.dp-ring-wrap{position:relative;width:52px;height:52px;flex-shrink:0}
+.dp-ring-wrap svg{transform:rotate(-90deg)}
+.dp-ring-bg{fill:none;stroke:var(--line);stroke-width:5}
+.dp-ring-fill{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.dp-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--ink)}
+.dp-info{flex:1}
+.dp-title{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.dp-sub{font-size:10.5px;color:var(--ink3);line-height:1.5}
+.dp-pct{font-size:11px;font-weight:700;color:var(--g2)}
+
+/* ── CHECKBOX TASKS ── */
+.task-checkbox{
+  display:none;
+}
+.task-check-label{
+  display:flex;align-items:flex-start;gap:10px;cursor:pointer;
+  padding:8px 13px 10px;
+  border-top:1px solid #F9F8F5;
+  transition:background .15s;
+}
+.task-check-label:hover{background:#FAFAF8}
+.check-box{
+  width:20px;height:20px;border-radius:6px;border:2px solid var(--line);
+  flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;background:white;
+}
+.task-checkbox:checked + .task-check-label .check-box{
+  background:var(--g2);border-color:var(--g2);
+}
+.task-checkbox:checked + .task-check-label .check-box::after{
+  content:'✓';color:white;font-size:13px;font-weight:700;
+}
+.task-checkbox:checked + .task-check-label{opacity:.55}
+.task-checkbox:checked + .task-check-label .check-text{text-decoration:line-through;text-decoration-color:var(--ink3)}
+.check-text{flex:1;font-size:11px;color:var(--ink2);font-weight:600;line-height:1.5}
+.check-time{font-size:10px;color:var(--ink3);white-space:nowrap;margin-top:2px}
+
+/* ── DAY DONE BANNER ── */
+.day-done-banner{
+  display:none;background:linear-gradient(135deg,var(--g1),var(--g3));
+  border-radius:12px;padding:14px 16px;margin-top:10px;
+  text-align:center;color:white;
+}
+.day-done-banner.show{display:block}
+.day-done-banner .dd-emoji{font-size:32px;display:block;margin-bottom:6px}
+.day-done-banner .dd-title{font-size:15px;font-weight:800;margin-bottom:3px}
+.day-done-banner .dd-sub{font-size:11.5px;color:rgba(255,255,255,.75)}
+
+/* ── CHECKLIST HEADER ── */
+.cl-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 13px 6px;
+}
+.cl-title{font-size:10px;color:var(--ink3);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.cl-clear{background:none;border:none;font-size:10px;color:var(--ink3);cursor:pointer;font-family:inherit;padding:2px 6px;border-radius:5px;transition:all .15s}
+.cl-clear:hover{background:var(--line);color:var(--ink2)}
+
+</style>
+
+  
+
+<script>
+(function(){
+  // Draw the icon on a canvas and inject as PNG
+  function makeIcon(size){
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    const s = size/100;
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0,0,size,size);
+    grad.addColorStop(0,'#2D6A4F');
+    grad.addColorStop(1,'#0D2B1E');
+
+    // Rounded rect
+    const r = 22*s;
+    ctx.beginPath();
+    ctx.moveTo(r,0); ctx.lineTo(size-r,0);
+    ctx.quadraticCurveTo(size,0,size,r);
+    ctx.lineTo(size,size-r);
+    ctx.quadraticCurveTo(size,size,size-r,size);
+    ctx.lineTo(r,size); ctx.quadraticCurveTo(0,size,0,size-r);
+    ctx.lineTo(0,r); ctx.quadraticCurveTo(0,0,r,0);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Stair lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.lineWidth = 4*s; ctx.lineCap='round';
+    [[25,75,75,75],[35,65,75,65],[45,55,75,55]].forEach(([x1,y1,x2,y2])=>{
+      ctx.beginPath(); ctx.moveTo(x1*s,y1*s); ctx.lineTo(x2*s,y2*s); ctx.stroke();
+    });
+
+    // Number 1 white
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 10*s; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(42*s,30*s); ctx.lineTo(52*s,25*s); ctx.lineTo(52*s,75*s); ctx.stroke();
+
+    // Number 1 top accent gold
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 4*s;
+    ctx.beginPath(); ctx.moveTo(42*s,30*s); ctx.lineTo(52*s,25*s); ctx.stroke();
+
+    // Arrow green
+    ctx.strokeStyle = '#74C69D';
+    ctx.lineWidth = 6*s; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(65*s,25*s); ctx.lineTo(75*s,25*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(75*s,25*s); ctx.lineTo(75*s,35*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(75*s,25*s); ctx.lineTo(55*s,45*s); ctx.stroke();
+
+    return c.toDataURL('image/png');
+  }
+
+  // Generate 192x192 icon
+  const png192 = makeIcon(192);
+  const png512 = makeIcon(512);
+
+  // Set apple-touch-icon
+  let ati = document.querySelector('link[rel="apple-touch-icon"]');
+  if(!ati){ ati = document.createElement('link'); ati.rel='apple-touch-icon'; document.head.appendChild(ati); }
+  ati.href = png192;
+
+  // Set favicon
+  let fav = document.querySelector('link[rel="icon"]');
+  if(!fav){ fav = document.createElement('link'); fav.rel='icon'; fav.type='image/png'; document.head.appendChild(fav); }
+  fav.href = png192;
+
+  // Inject proper manifest with PNG icons
+  const manifest = {
+    name: "一模冲刺",
+    short_name: "一模冲刺",
+    description: "北京中考一模四科30天复习计划",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#1B4332",
+    theme_color: "#1B4332",
+    orientation: "portrait-primary",
+    icons: [
+      { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  const murl = URL.createObjectURL(blob);
+  let mlink = document.querySelector('link[rel="manifest"]');
+  if(!mlink){ mlink = document.createElement('link'); mlink.rel='manifest'; document.head.appendChild(mlink); }
+  mlink.href = murl;
+})();
+</script>
+
+</head>
+<body>
+<div class="hero">
+  <div class="hi">
+    
+    <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3));display:block">
+      <rect width="100" height="100" rx="22" fill="url(#paint0_linear)"/>
+      <path d="M25 75H75M35 65H75M45 55H75" stroke="white" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round"/>
+      <path d="M42 30L52 25V75" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 30L52 25" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M65 25L75 25M75 25V35M75 25L55 45" stroke="#74C69D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="paint0_linear" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#2D6A4F"/>
+          <stop offset="1" stop-color="#0D2B1E"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="kicker">北京中考一模 · 四周30天冲刺</div>
+    <h1>一模冲刺</h1>
+    <p class="hero-sub">依据真实课表 · 匹配每日作息 · 午休+在校晚自习+回家专项+每日背单词</p>
+    <div class="badges">
+      <div class="badge">📐 数学 <em>100分</em></div>
+      <div class="badge">📖 语文 <em>100分</em></div>
+      <div class="badge">🌍 英语 <em>100分</em></div>
+      <div class="badge">⚡ 物理 <em>80分</em></div>
+    </div>
+    <div class="time-strip">
+      <div class="ts"><div class="tsd" style="background:#74C69D"></div><div class="tst">周一至周四<span>午休35min · 在校晚自习2h · 回家专项100min · 背单词20min · 23:30睡</span></div></div>
+      <div class="ts"><div class="tsd" style="background:#F97316"></div><div class="tst">周五<span>午休35min · 6:00到家 · 18:30—23:10共5h · 背单词20min · 23:30睡</span></div></div>
+      <div class="ts"><div class="tsd" style="background:#95D5B2"></div><div class="tst">周六日<span>全天分段 · 上午/下午/晚间各2段 · 背单词20min · 23:30睡</span></div></div>
+    </div>
+  
+
+  <!-- COUNTDOWN BAR -->
+  <div class="countdown-bar">
+    <div>
+      <div class="cd-label">距离一模考试</div>
+      <div id="cdDone" class="cd-done" style="display:none">🎉 考试已开始，加油！</div>
+    </div>
+    <div class="cd-units" id="cdUnits">
+      <div class="cd-unit"><span class="cd-num" id="cdD">--</span><span class="cd-sub">天</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cdH">--</span><span class="cd-sub">时</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cdM">--</span><span class="cd-sub">分</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cdS">--</span><span class="cd-sub">秒</span></div>
+    </div>
+    <button class="today-btn" onclick="jumpToday()">📅 今日</button>
+  </div>
+
+</div>
+</div>
+<div class="wrap">
+<div class="slabel">课表 &amp; 每日学习策略</div>
+<button class="tt-btn" onclick="this.classList.toggle('open');document.getElementById('ttb').classList.toggle('open')">
+  📅 查看学校课表（含辅导安排与每日攻科策略） <span class="ch">▼</span>
+</button>
+<div class="tt-body" id="ttb">
+  <div class="tt-scroll">
+    <table class="tt">
+      <thead><tr><th>节次</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th></tr></thead>
+      <tbody>
+        <tr><td class="tp">早托管</td><td class="tm tm-l">张经娇·语文</td><td class="tm tm-m">彭旭·数学</td><td class="tm tm-l">语文</td><td class="tm tm-l">语文</td><td class="tm tm-m">彭旭·数学</td></tr>
+        <tr><td class="tp">第1节</td><td class="tm tm-l">语文·张经娇</td><td class="tm tm-m">数学·轩宇彤</td><td class="tm tm-o">道德与法治</td><td class="tm tm-p">实验探究</td><td class="tm tm-m">数学·轩宇彤</td></tr>
+        <tr><td class="tp">第2节</td><td class="tm tm-m">数学·轩宇彤</td><td class="tm tm-m">数学·轩宇彤</td><td class="tm tm-o">化学·李欣</td><td class="tm tm-p">物理·宋时雨</td><td class="tm tm-e">英语·彭旭</td></tr>
+        <tr><td class="tp">第3节</td><td class="tm tm-o">化学·李欣</td><td class="tm tm-e">英语·彭旭</td><td class="tm tm-l">语文·张经娇</td><td class="tm tm-l">语文·张经娇</td><td class="tm tm-o">历史·王杨</td></tr>
+        <tr><td class="tp">第4节</td><td class="tm tm-o">道德与法治</td><td class="tm tm-o">舞蹈·何鑫</td><td class="tm tm-o">历史·王杨</td><td class="tm tm-o">音乐·赵晓思</td><td class="tm tm-o">体育·王子微</td></tr>
+        <tr><td class="tp">第5节</td><td class="tm tm-o">体育·王子微</td><td class="tm tm-p">物理·宋时雨</td><td class="tm tm-o">实验探究·李欣</td><td class="tm tm-l">语文·张经娇</td><td class="tm tm-l">语文·张经娇</td></tr>
+        <tr><td class="tp">第6节</td><td class="tm tm-e">英语·彭旭</td><td class="tm tm-o">体育·王子微</td><td class="tm tm-e">英语·彭旭</td><td class="tm tm-o">专题教育</td><td class="tm tm-o">劳动·李欣</td></tr>
+        <tr><td class="tp">第7节</td><td class="tm tm-o">班会</td><td class="tm tm-o">化学·李欣</td><td class="tm tm-p">物理·宋时雨</td><td class="tm tm-m">数学·轩宇彤</td><td class="tm tm-o">综合实践</td></tr>
+        <tr><td class="tp">课后辅导</td><td class="tm-t">英语·彭旭带</td><td class="tm-t">体育</td><td class="tm-t">语文·张经娇带</td><td class="tm-t">数学·轩宇彤带</td><td class="tm-t">自习</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sg">
+    <div class="sc" style="border-left:3px solid var(--pb)"><div class="sc-d" style="color:var(--pc)">⚡ 周一 回家专项</div><div class="sc-n">英语已辅导 · 今天无物理<br><b>→ 回家100min专攻：物理</b></div></div>
+    <div class="sc" style="border-left:3px solid var(--lb)"><div class="sc-d" style="color:var(--lc)">📖 周二 回家专项</div><div class="sc-n">数学×2节 · 今天无语文<br><b>→ 回家100min专攻：语文</b></div></div>
+    <div class="sc" style="border-left:3px solid var(--mb)"><div class="sc-d" style="color:var(--mc)">📐 周三 回家专项</div><div class="sc-n">语文已辅导 · 今天有数学<br><b>→ 回家100min专攻：数学</b></div></div>
+    <div class="sc" style="border-left:3px solid var(--eb)"><div class="sc-d" style="color:var(--ec)">🌍 周四 回家专项</div><div class="sc-n">数学已辅导 · 语文×2节<br><b>→ 回家100min专攻：英语</b></div></div>
+    <div class="sc" style="border-left:3px solid var(--fb)"><div class="sc-d" style="color:var(--fc)">🔥 周五 6:00到家</div><div class="sc-n">最长学习窗口（5h）<br><b>→ 模拟练习+全周错题回顾</b></div></div>
+    <div class="sc" style="border-left:3px solid var(--vb)"><div class="sc-d" style="color:var(--vc)">📖 每日睡前20min</div><div class="sc-n">不论平日周末，都有<br><b>→ 睡前背单词（23:10—23:30）</b></div></div>
+  </div>
+</div>
+<div class="slabel">选择周次</div>
+<div class="wtabs">
+  <button class="wt active" data-w="0" onclick="sW(0)">第一周<span class="ws">基础夯实</span></button>
+  <button class="wt" data-w="1" onclick="sW(1)">第二周<span class="ws">核心考点</span></button>
+  <button class="wt" data-w="2" onclick="sW(2)">第三周<span class="ws">难点突破</span></button>
+  <button class="wt" data-w="3" onclick="sW(3)">第四周<span class="ws">冲刺模拟</span></button>
+</div>
+<div class="wfocus" id="wfocus"></div>
+<div class="dtabs" id="dtabs"></div>
+<div class="banner" id="banner" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF"></div>
+<div class="note-bar" id="notebar"></div>
+
+<!-- DAY PROGRESS RING -->
+<div class="day-progress" id="dayProgress">
+  <div class="dp-ring-wrap">
+    <svg width="52" height="52" viewBox="0 0 52 52">
+      <circle class="dp-ring-bg" cx="26" cy="26" r="22"/>
+      <circle class="dp-ring-fill" id="dpFill" cx="26" cy="26" r="22"
+        stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke="var(--g3)"/>
+    </svg>
+    <div class="dp-inner" id="dpPct">0%</div>
+  </div>
+  <div class="dp-info">
+    <div class="dp-title" id="dpTitle">今日任务</div>
+    <div class="dp-sub" id="dpSub">开始打勾，记录完成情况</div>
+  </div>
+</div>
+
+<!-- CHECKLIST CARD -->
+<div class="sb" style="border-color:var(--g3);margin-top:10px" id="checklistCard">
+  <div class="cl-header">
+    <span class="cl-title">✅ 今日任务打卡</span>
+    <button class="cl-clear" onclick="clearToday()">重置</button>
+  </div>
+  <div id="checklistBody"></div>
+</div>
+
+<!-- ALL DONE BANNER -->
+<div class="day-done-banner" id="dayDoneBanner">
+  <span class="dd-emoji">🎉</span>
+  <div class="dd-title">今日任务全部完成！</div>
+  <div class="dd-sub">明天继续，加油！</div>
+</div>
+
+
+<div class="sessions" id="sessions"></div>
+<div class="stats" id="stats"></div>
+<div class="wtip" id="wtip"></div>
+</div>
+<script>
+const DATA = {"weeks": [{"l": "第一周", "s": "基础夯实", "th": "#1B4332", "li": "#D8F3DC", "dt": "3/17—3/23", "fo": ["数：实数·代数式·方程·不等式·一次函数", "语：名篇默写·文言实词虚词·记叙文", "英：时态体系·比较级·条件从句", "物：机械运动·力·压强·浮力·功能"], "tip": "本周打基础。每晚回家100min只攻一科，宁可把一个知识点搞透，不要贪多。语文古诗文午休就要开始手写默写。物理每道计算题写完整4步（公式→代值→单位→答）。", "days": [{"d": "3/17", "w": "周一", "t": "wd", "bn": "课堂→语文+数学+英语 | 英语由彭旭老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "巩固", "kp": "有理数·因式分解公式", "dur": 35, "content": "数学课刚上完→午休趁热消化：默写因式分解三大公式（提公因式/平方差/完全平方），不看笔记各做2道验证；整理「科学计数法」计算规则，做5道基础题。"}, {"time": "在校晚自习 18:30—19:30", "subject": "语文", "type": "专项", "kp": "名篇默写·坑字清单", "dur": 60, "content": "今天有语文课，趁记忆新鲜强化默写：《岳阳楼记》《醉翁亭记》各挑5个重点句，手写默写（不看书），用红笔圈错字；整理「坑字清单」，每个错字连写5遍至肌肉记忆。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "方程组解法·格式规范", "dur": 60, "content": "一元一次方程、二元一次方程组（加减法/代入法），重点练完整格式（设→建→解→验），做6道方程应用题；整理「整式方程」与「分式方程」去分母的区别。"}, {"time": "回家专项 21:30—23:10", "subject": "物理", "type": "主攻", "kp": "机械运动·速度·密度", "dur": 100, "content": "今天无物理课，英语已辅导，物理是回家后唯一主攻。\n\n【21:30—22:20 精讲50min】速度公式v=s/t三种变形；s-t图像斜率=速度，v-t图像斜率=加速度；匀速与变速运动区别；密度ρ=m/V，天平读数（游码左侧）+量筒读数（凹面最低处）。整理力学公式卡片。\n\n【22:20—23:10 强化练习50min】计算题6道（速度2道+图像读数2道+密度2道），每题写完整步骤：公式→代值→单位→答。", "tip": "⚠️ 物理计算步骤失分率极高——公式、代值、单位、答，缺任何一步都要扣分，培养「步骤感」从第一周开始。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：动作动词20个（achieve/accomplish/enhance/demonstrate/pursue/obtain/maintain/establish/contribute/develop/overcome/transform/generate/implement/evaluate/investigate/identify/analyze/monitor/assess）。每个词写出1个中考常见例句，重点记住与考试写作相关的动词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/18", "w": "周二", "t": "wd", "bn": "课堂→数学×2+物理 | 体育课后辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "巩固", "kp": "一元二次方程三解法", "dur": 35, "content": "两节数学已上完→午休消化：不看笔记重做今天课堂最难1道例题；整理一元二次方程三种解法（因式分解/配方法/求根公式）的适用条件，写出判别式Δ=b²-4ac的意义。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日物理课消化", "dur": 60, "content": "今天有物理课→晚自习消化：回顾今天物理课内容，整理笔记中不理解的地方；力的三要素（大小/方向/作用点）画示意图；弹力与弹簧测力计读数练习；牛顿第一定律与惯性的区别，做课本习题5道。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "不等式·不等式组", "dur": 60, "content": "不等式基本性质（重点：乘除负数方向变！）；一元一次不等式组解法，数轴表示4种情况（同大取大/同小取小/大小小大取中间/大大小小无解口诀）；做专项题6道，每道画数轴。"}, {"time": "回家专项 21:30—23:10", "subject": "语文", "type": "主攻", "kp": "文言实词古今异义", "dur": 100, "content": "今天无语文课，语文是回家后唯一主攻。\n\n【21:30—22:20 文言实词50min】古今异义词8个对比（走/兵/去/望/旦/亡/妻/池），每个造句对比古今意思；通假字常见5个（知→智/说→悦/女→汝/汤→烫/惠→慧）配例句；做5道文言选择题。\n\n【22:20—23:10 默写强化50min】《水调歌头》《破阵子》全文默写，红笔标注错字；回顾本周已默写过的篇目，把坑字清单上的字再写一遍。", "tip": "💡 文言文是语文中最稳定的分——古今异义词就那么几十个，全背下来就是送分题。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：高频形容词/副词20个（significant/outstanding/remarkable/essential/effective/practical/creative/flexible/confident/determined/beneficial/challenging/comfortable/reasonable/responsible/independent/enthusiastic/passionate/innovative/grateful）。在脑中为每个词配一个「画面」帮助记忆。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/19", "w": "周三", "t": "wd", "bn": "课堂→语文+英语+物理 | 语文由张经娇老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "预习", "kp": "力·弹力·重力", "dur": 35, "content": "下午有物理课→午休预习：力的三要素（大小/方向/作用点），弹力与胡克定律，重力G=mg（g=10N/kg）；想清楚「摩擦力增大减小的方法」，带着问题进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "英语", "type": "专项", "kp": "时态对比·特殊疑问句", "dur": 60, "content": "今天有英语课，趁记忆新鲜强化：一般现在/过去/将来时（will vs be going to的区别）vs 现在进行时；制作「时态对比表」；特殊疑问句和选择疑问句结构；做15道时态判断题。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "语文老师已辅导·补强阅读", "dur": 60, "content": "语文老师课后已辅导→晚自习补强薄弱点：记叙文阅读答题模板（标题含义/人物形象/环境描写作用/主旨提炼）各写出固定句式；限时完成1篇记叙文阅读（4题，20min），对照模板规范答题。"}, {"time": "回家专项 21:30—23:10", "subject": "数学", "type": "主攻", "kp": "一次函数·反比例函数图像", "dur": 100, "content": "语文已辅导，数学是回家后唯一主攻。\n\n【21:30—22:20 图像性质50min】一次函数y=kx+b：k决定斜率（k>0增函数，k<0减函数），b决定y轴截距；四象限位置与k/b正负关系（画分类图）；反比例函数y=k/x：k>0在1/3象限，k<0在2/4象限；两函数交点联立方程组。\n\n【22:20—23:10 专项练习50min】真题第8题精讲（图像题）；做函数图像选择题6道+交点计算题2道；整理「一次/正比例/反比例函数」对比表。", "tip": "📐 函数图像题先确定k的正负，画草图验算1-2个点，不要靠感觉选答案。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：名词与固定搭配20组（make progress/make efforts/pay attention/take measures/have access to/gain experience/play a role/achieve goals/face challenges/build confidence/develop habits/improve skills/expand knowledge/solve problems/share ideas/express feelings/show respect/provide support/reach agreement/set examples）。整组记忆，不要拆开。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/20", "w": "周四", "t": "wd", "bn": "课堂→物理+语文×2+数学 | 数学由轩宇彤老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "语文", "type": "预习", "kp": "记叙文答题模板", "dur": 35, "content": "下午两节语文→午休准备答题模板：标题含义题（表层义+深层义）、人物形象题（结合事件+性格特点）、环境描写作用题（交代背景/烘托心情/推动情节）、主旨题（通过…表达…）。带着模板进课堂，听老师讲解时对应填充。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日物理实验消化", "dur": 60, "content": "今天有物理实验课→晚自习消化：整理实验步骤笔记；摩擦力影响因素（压力/接触面粗糙程度），画受力分析图；二力平衡条件（等大/反向/共线/同体）；做4道力的综合判断题。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "文言虚词·名篇背诵", "dur": 60, "content": "今天两节语文→晚自习加深巩固：文言虚词「而·之·者·也·以·于·为·乃」各写2种用法+例句；名篇《渔家傲》《江城子》默写检测，错字连写5遍；做5道文言选择题。"}, {"time": "回家专项 21:30—23:10", "subject": "英语", "type": "主攻", "kp": "八上语法·现在完成时·动词不定式", "dur": 100, "content": "数学已辅导，英语是回家后唯一主攻（对应语法圈八上部分）。\n\n【21:30—22:20 核心语法50min】现在完成时（have/has+done）与一般过去时的区别——现在完成时强调对现在的影响；动词不定式to do的功能（主/宾/定/状语）；复合不定代词（something/nobody/anything等，修饰语后置！）；反身代词用法；做20道专项选择题。\n\n【22:20—23:10 阅读方法50min】精读1篇真题阅读（3色笔标注：绿=主旨，黄=细节，红=难词）；整理「细节/主旨/推断/词义」四类题解题步骤。", "tip": "🌍 现在完成时考试必考：区分have been to（去过）vs have gone to（去了还没回），这两个不能混。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：逻辑连接词20个（however/therefore/meanwhile/furthermore/nevertheless/consequently/additionally/specifically/generally/basically/eventually/gradually/obviously/surprisingly/fortunately/unfortunately/apparently/particularly/significantly/ultimately）。每个写出一句完整例句，明天书面表达时尝试用到2个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/21", "w": "周五", "t": "fri", "bn": "周五 6:00到家 → 5小时大练习 18:30—23:10", "note": "6:00到家→18:30开始→23:10最后一个任务结束→背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "主攻", "kp": "压强·浮力·连通器", "dur": 35, "content": "今天无物理课→午休补：固体压强p=F/S（单位Pa），液体压强p=ρgh，连通器；浮力F=ρ液gV排，浮沉三条件（漂浮/悬浮/沉底的受力分析）；做4道计算题（含「漂浮求密度」类）。"}, {"time": "回家 18:30—19:30", "subject": "综合", "type": "回顾", "kp": "本周错题整理", "dur": 60, "content": "到家吃饭休息后开始。整理周一到周四4天的错题本：每科错题重做一遍（不看答案），能独立完成打✓，仍有困难标❗；物理「步骤不完整」、英语「时态判断错」、语文「错字坑字」分类整理错误规律。"}, {"time": "回家 19:30—21:00", "subject": "数学", "type": "模拟", "kp": "数学选填题模拟", "dur": 90, "content": "【数学模拟·选填阶段】完成一套模拟第1-16题（选择10道+填空6道），限时50min，不翻书；40min对卷分析：哪类题失分？是概念错还是计算失误？标注「高危题型」清单，周六针对补漏。"}, {"time": "回家 21:00—22:30", "subject": "物理", "type": "专项", "kp": "压强浮力综合计算", "dur": 90, "content": "压强+浮力综合：p=F/S，p=ρgh，F=ρ液gV排三个公式联合应用；「物体漂浮求密度」类综合计算4道，每题：①画受力分析图 ②列方程 ③代值求解 ④验证答案合理性。"}, {"time": "回家 22:30—23:10", "subject": "语文", "type": "专项", "kp": "记叙文答题模板实战", "dur": 40, "content": "限时完成1篇记叙文阅读（4道题，20min）；对照答题模板逐题检查：「扣原文关键词」了吗？「答题格式」规范了吗？整理本周语文最不确定的知识点3条。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "回顾本周在阅读/完形填空中遇到的生词（整理单词本，把做错的题目中的生词抄下来），加上5个2025年北京中考真题阅读中出现的高频词，共20个词。用「图像联想法」重记本周忘记的词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/22", "w": "周六", "t": "we", "bn": "周六全天 · 上午2科 · 下午2科 · 晚综合 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:30", "subject": "数学", "type": "专项", "kp": "代数综合大练", "dur": 90, "content": "代数全串联：数与式→方程→不等式→函数，完成代数专项15题（一元二次方程3种解法/分式方程增根验根/不等式组数轴/一次反比例函数图像各3题）；重点整理「常见错误类型」清单，每种类型写出防错提示。"}, {"time": "上午 10:30—12:00", "subject": "语文", "type": "专项", "kp": "文言文精读·名篇背诵", "dur": 90, "content": "《岳阳楼记》《醉翁亭记》逐句翻译，整理重点字词；《渔家傲》《江城子》《水调歌头》《破阵子》默写检测，所有错字红笔标注并连续书写5遍；整理「这周累积的坑字清单」做最终版本。"}, {"time": "下午 14:00—15:30", "subject": "英语", "type": "专项", "kp": "词汇分组+语法圈梳理", "dur": 90, "content": "英语词汇冲刺：中考高频动词按行为/情感/认知/移动4类分组记忆，做词汇填空20题；在「英语语法圈」思维导图上把七上/七下/八上已掌握的语法点打勾，标注薄弱项，留下周攻克。"}, {"time": "下午 15:30—17:00", "subject": "物理", "type": "专项", "kp": "功和机械能·简单机械", "dur": 90, "content": "W=Fs（两个必要条件：有力+有位移且同向）；功率P=W/t=Fv；动能/势能影响因素；机械能守恒条件；杠杆平衡F1L1=F2L2；定/动滑轮/滑轮组特点；综合计算题5道，每题画示意图。"}, {"time": "晚上 19:30—21:30", "subject": "数学", "type": "专项", "kp": "解答题大练", "dur": 120, "content": "完成一套数学模拟的第17-25题（解答题），限时75min，重点练方程应用题和函数应用题的完整格式；对卷后用30min分析失分原因（概念/计算/格式哪类最多？），整理「解答题书写规范」。"}, {"time": "晚上 21:30—23:10", "subject": "综合", "type": "总结", "kp": "周总结·下周预习", "dur": 100, "content": "热学预习（为下周做铺垫）：温度计读数，物态变化6种吸放热，晶体vs非晶体熔化图像（晶体有水平段）；整理本周学习情况：数学/物理/语文/英语各写出「本周最大收获」1条和「仍需加强」1条，贴在桌上。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：常考同义词辨析10组（look/watch/see/observe；speak/talk/say/tell；begin/start；bring/take/carry；find/discover；use/employ；think/consider；know/understand；want/wish/hope；help/assist）。每组写出用法区别，考试中最容易混的是哪一个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/23", "w": "周日", "t": "we", "bn": "周日 · 错题精攻+下周预习 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:30", "subject": "综合", "type": "回顾", "kp": "全周❗错题重做", "dur": 90, "content": "将本周所有❗错题重做（不看答案）；完成后：数学整理「仍未掌握的知识点」清单，英语整理「仍不熟的语法点」，物理整理「公式会背不会用的场景」；制作每科A5「第一周自评卡」贴在桌上。"}, {"time": "上午 10:30—12:00", "subject": "数学", "type": "预习", "kp": "二次函数预热", "dur": 90, "content": "预习下周核心：y=ax²+bx+c理解a/b/c的含义；手绘y=x²和y=-x²感受开口方向；对称轴公式x=-b/2a（记住形式，暂不推导）；顶点坐标公式；感受「顶点就是最值点」这个核心概念。"}, {"time": "下午 14:00—15:30", "subject": "英语", "type": "专项", "kp": "阅读理解方法论", "dur": 90, "content": "英语阅读方法：精读1篇真题阅读（3色笔标注）；整理细节/主旨/推断/词义四类题解题步骤；特别练习「推断题」：答案必须有原文依据，不过度推断；回顾本周语法点在阅读中的体现。"}, {"time": "下午 15:30—17:00", "subject": "语文", "type": "轻度", "kp": "病句·词语轻松复习", "dur": 90, "content": "语文轻松复习：易错成语10个（望文生义类）；病句辨析8道（搭配不当/语序混乱/成分残缺/表意不明）；语言运用题2道（仿句+修辞）；无压力复习，保持状态迎接下周。"}, {"time": "晚上 19:30—23:10", "subject": "综合", "type": "预习", "kp": "下周规划+专项预习", "dur": 220, "content": "【19:30—21:00】二次函数基础预习：做3道基础题（图像识别/顶点坐标/与坐标轴交点），感受题型形态。\n\n【21:00—22:30】物理热学预习：物态变化6种，比热容Q=cmΔt，内能概念；整理力学公式卡回顾。\n\n【22:30—23:10】写出下周每科「必须解决的2个核心问题」贴在桌上；确认下周每日回家后的专项科目安排。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：词根词缀联想20个。前缀：un-/dis-/re-/pre-/over-/under-各举3词；后缀：-ful/-less/-ness/-tion/-ment/-ly各举3词；词根：dict(说)/port(带)/struct(建)/vis(看)/fac(做)/aud(听)各举2词。建立词汇网络，一个词根能衍生出多个单词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}]}, {"l": "第二周", "s": "核心考点", "th": "#2D6A4F", "li": "#B7E4C7", "dt": "3/24—3/30", "fo": ["数：二次函数完整（图像·最值分类讨论·应用）", "语：现代文三类阅读·诗歌鉴赏", "英：八下→九年级从句体系", "物：热学完整·欧姆定律·电功率"], "tip": "第二周最关键！二次函数最值的「分类讨论」是压轴必考——三种情况（对称轴在区间左/内/右）缺一不可，不写完整过程等于没得分。英语从句是笔试最高频语法，宾语从句语序必须改成陈述句顺序。", "days": [{"d": "3/24", "w": "周一", "t": "wd", "bn": "课堂→语文+数学+英语 | 英语由彭旭老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "巩固", "kp": "二次函数图像初识", "dur": 35, "content": "数学课刚上完→午休消化：画出y=2x²和y=-x²+2x的图像草图，标出对称轴和顶点；默写对称轴公式x=-b/2a，不看笔记验证能算出顶点坐标。"}, {"time": "在校晚自习 18:30—19:30", "subject": "语文", "type": "专项", "kp": "诗歌鉴赏意象", "dur": 60, "content": "诗歌鉴赏：整理10首常考古诗词核心意象（月/柳/菊/梅/雁/夕阳/落叶/长亭）；炼字题答题三步法（字义+修辞手法+情感效果）；做3道诗歌鉴赏题，重点练习「炼字题」规范格式。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "二次函数图像性质深化", "dur": 60, "content": "二次函数深化：a的符号决定开口，a绝对值决定宽窄；与x轴交点（令y=0解方程）；与y轴交点（令x=0得c）；由图像读信息（顶点/对称轴/开口/零点）4种题型；做4道图像信息读取题。"}, {"time": "回家专项 21:30—23:10", "subject": "物理", "type": "主攻", "kp": "热学：物态变化·比热容·热量", "dur": 100, "content": "今天无物理课，物理是回家后唯一主攻。\n\n【21:30—22:20 物态变化50min】6种物态变化吸放热分类；晶体vs非晶体熔化图像（晶体有固定熔点，图像有水平段=固液共存+温度不变）；沸腾的条件和特点；做5道物态变化判断题+图像读数题。\n\n【22:20—23:10 热和能50min】内能vs机械能的区别；改变内能的两种方式（做功/热传递）；比热容Q=cmΔt（水的c=4.2×10³J/(kg·℃)）；做4道热量计算题（含求末温类）。", "tip": "⚡ 晶体熔化图像水平段是高频考点：水平段=固液共存+温度不变。非晶体没有水平段，始终在升温。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：动作动词20个（achieve/accomplish/enhance/demonstrate/pursue/obtain/maintain/establish/contribute/develop/overcome/transform/generate/implement/evaluate/investigate/identify/analyze/monitor/assess）。每个词写出1个中考常见例句，重点记住与考试写作相关的动词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/25", "w": "周二", "t": "wd", "bn": "课堂→数学×2+物理 | 体育课后辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "预习", "kp": "内能·比热容", "dur": 35, "content": "下午有物理课→午休预习热和能：内能的概念（分子动能+分子势能），改变内能的两种方式（做功/热传递）；比热容c的意义和单位，记住水的比热容4.2×10³；带着「为什么海边昼夜温差小」的问题进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日热学课消化", "dur": 60, "content": "今天有物理课→晚自习消化：整理今日热学笔记，重点理解比热容「同等质量同等温差下，比热容越大吸热越多」；热量Q=cmΔt三个变形；做3道热量计算题+2道物态变化综合题。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "统计与概率专项", "dur": 60, "content": "统计概率专项：平均数/中位数/众数/方差的计算和意义（特别是方差体现波动，方差=0意味着所有数据相同）；频率直方图读图和计算（每格面积=频率）；古典概型P=m/n（系统列举法）；分析2025年真题第4/12/23题。"}, {"time": "回家专项 21:30—23:10", "subject": "语文", "type": "主攻", "kp": "议论文·说明文阅读", "dur": 100, "content": "今天无语文课，语文是回家后唯一主攻。\n\n【21:30—22:15 议论文45min】论点识别法（标题/首段/尾段/反复出现）；论据类型（事实/道理）；四种论证方式（举例/道理/对比/比喻）；答题格式：「本文用…论证，以…为例，有力证明了…」；做1篇议论文限时20min。\n\n【22:15—23:10 说明文55min】说明方法（举例/列数字/比较/打比方/下定义）及表达效果；说明顺序（时间/空间/逻辑）；做1篇说明文+1道非连续文本题，规范答题格式。", "tip": "📖 阅读题的分必须「扣原文」——在原文找定位句，用原文词语组织答案，不靠自己感受作答。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：高频形容词/副词20个（significant/outstanding/remarkable/essential/effective/practical/creative/flexible/confident/determined/beneficial/challenging/comfortable/reasonable/responsible/independent/enthusiastic/passionate/innovative/grateful）。在脑中为每个词配一个「画面」帮助记忆。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/26", "w": "周三", "t": "wd", "bn": "课堂→语文+英语+物理 | 语文由张经娇老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "英语", "type": "预习", "kp": "从句语序预习", "dur": 35, "content": "下午有英语课→午休预习：复习宾语从句的核心规则「语序变陈述句顺序」，把3个错误例句改正确（Do you know where does he live？→where he lives）；回顾上周时态知识，带着「从句中时态如何与主句一致」问题进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "英语", "type": "巩固", "kp": "今日从句课消化", "dur": 60, "content": "今天有英语课→晚自习消化：整理今日从句笔记；宾语从句语序（疑问→陈述）+时态一致原则；定语从句关系词（that/which修饰物，who/that修饰人，whose表所属）；做15道从句辨析题。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "语文老师已辅导·综合性学习", "dur": 60, "content": "语文老师课后已辅导→晚自习补强综合性学习题型：拟写标语（对偶句/号召句各2种）；图表分析题（读图→找规律→写结论）；语言连贯排序（话题一致→逻辑顺序→语气衔接）；做2道综合性学习题。"}, {"time": "回家专项 21:30—23:10", "subject": "数学", "type": "主攻", "kp": "二次函数最值（分类讨论）", "dur": 100, "content": "语文已辅导，数学是回家后唯一主攻，攻克本周核心难点。\n\n【21:30—22:20 方法建立50min】「分类讨论」意识：给定区间[m,n]，先求对称轴x₀=-b/2a，分3种情况：①x₀≤m（对称轴在区间左侧）；②m<x₀<n（对称轴在区间内）；③x₀≥n（对称轴在区间右侧）。用数轴画出三种情形，理解为什么要分类，不死记结论。\n\n【22:20—23:10 强化练习50min】做4道最值题，每题必须写出完整分类过程，不允许跳步，检查「三种情况是否都讨论到」。", "tip": "⚠️ 最值题最常见失分：只讨论了1-2种情况。三种情况缺一不可！"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：名词与固定搭配20组（make progress/make efforts/pay attention/take measures/have access to/gain experience/play a role/achieve goals/face challenges/build confidence/develop habits/improve skills/expand knowledge/solve problems/share ideas/express feelings/show respect/provide support/reach agreement/set examples）。整组记忆，不要拆开。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/27", "w": "周四", "t": "wd", "bn": "课堂→物理+语文×2+数学 | 数学由轩宇彤老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "语文", "type": "预习", "kp": "诗歌鉴赏意象", "dur": 35, "content": "下午两节语文→午休准备：整理诗歌鉴赏「意象」清单（月=思乡/孤寂，柳=离别，菊=高洁，梅=坚韧，雁=游子思乡）；炼字题答题三步法（字义+修辞手法+情感效果）；带着「今天课上要重点记的3个意象」进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日物理课+欧姆定律预习", "dur": 60, "content": "今天有物理课→晚自习消化+预习：整理今日物理笔记；欧姆定律预习：电流I、电压U、电阻R的概念和单位；串联电路（I相等，U按R分配，总R=R1+R2）；并联电路（U相等，I按R反比，总R倒数和）。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "今日语文课深化·文言虚词", "dur": 60, "content": "今天两节语文→晚自习加深：今日课堂内容整理+补强；文言虚词「而·之·者·也·以·于·为·乃」8个各写2种用法例句；做5道文言选择题；名篇最新检测情况回顾。"}, {"time": "回家专项 21:30—23:10", "subject": "英语", "type": "主攻", "kp": "状语从句·宾语从句·定语从句", "dur": 100, "content": "数学已辅导，英语是回家后唯一主攻（对应语法圈八下→九年级核心）。\n\n【21:30—22:20 状语从句50min】时间从句（when/while/after/before/as soon as）；条件从句（if—主将从现！；unless=if not）；让步从句（although不能与but连用！）；目的/结果从句（so that/so…that）；做20道专项选择题。\n\n【22:20—23:10 宾从+定从50min】宾语从句：疑问句→陈述句语序，时态一致；that/if/whether选用；定语从句：关系词选择规则；做15道辨析题。", "tip": "🌍 宾语从句最易错：必须把疑问句语序改为陈述句（主语+谓语），不能保留疑问语序！"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：逻辑连接词20个（however/therefore/meanwhile/furthermore/nevertheless/consequently/additionally/specifically/generally/basically/eventually/gradually/obviously/surprisingly/fortunately/unfortunately/apparently/particularly/significantly/ultimately）。每个写出一句完整例句，明天书面表达时尝试用到2个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/28", "w": "周五", "t": "fri", "bn": "周五 6:00到家 → 5小时大练习 18:30—23:10", "note": "6:00到家→18:30开始→23:10最后一个任务结束→背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "主攻", "kp": "欧姆定律·串并联", "dur": 35, "content": "今天无物理课→午休主攻：串联（I相等，U按R分配，总R=R1+R2）；并联（U相等，I按R反比，总R倒数和）；欧姆定律I=U/R三种变形；做4道串并联计算题（每题必须画电路图）。"}, {"time": "回家 18:30—19:15", "subject": "综合", "type": "回顾", "kp": "本周❗错题回顾", "dur": 45, "content": "整理本周❗错题：二次函数最值（三种情况都讨论了吗）、物理热学（Q=cmΔt单位统一了吗）、英语从句（语序改陈述句了吗）、语文阅读（扣原文关键词了吗）。把❗题按科目分类整理。"}, {"time": "回家 19:15—21:15", "subject": "数学", "type": "模拟", "kp": "数学全真模拟", "dur": 120, "content": "【数学全真模拟】限时120min完整套卷（100分），不翻书，按考场规范答题；对卷：红=概念错，蓝=计算失误，绿=格式不规范；统计各色错题数量，找出主要失分原因；重点分析第26-28题能各拿几分。"}, {"time": "回家 21:15—22:30", "subject": "物理", "type": "专项", "kp": "电功率·焦耳定律", "dur": 75, "content": "电功率：P=UI=I²R=U²/R三个变形（根据已知量选公式）；额定功率与实际功率的区别（灯泡亮暗本质：实际P=U²实/R）；焦耳定律Q=I²Rt；家庭电路（火线/零线/地线，断路/短路分析）；做5道综合电学计算题。"}, {"time": "回家 22:30—23:10", "subject": "英语", "type": "专项", "kp": "阅读完形综合", "dur": 40, "content": "做2篇阅读（限时25min，练习寻读定位）+1篇完形（限时15min，重点注意逻辑衔接词however/therefore/besides）；精讲每道错题：是词汇问题还是逻辑问题？"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "回顾本周在阅读/完形填空中遇到的生词（整理单词本，把做错的题目中的生词抄下来），加上5个2025年北京中考真题阅读中出现的高频词，共20个词。用「图像联想法」重记本周忘记的词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/29", "w": "周六", "t": "we", "bn": "周六全天 · 上午数学+语文 · 下午物理+英语 · 晚综合 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:30", "subject": "数学", "type": "专项", "kp": "二次函数综合应用", "dur": 90, "content": "二次函数综合：利润最优化模型（参考2025年真题第16题）；用二次函数描述实际问题的建模三步法（定变量→建模型→求最值）；做3道综合应用题；精讲第26题解题思路：图像信息→代数推导→函数模型。"}, {"time": "上午 10:30—12:00", "subject": "语文", "type": "专项", "kp": "作文审题·素材积累", "dur": 90, "content": "作文审题训练：北京近3年中考作文题型分析；审题三步法（找关键词→确定写作范围→挖深层含义）；对2道练习题各限时15min完成审题+列提纲（不写正文）；整理5类素材各2个精彩故事（亲情/成长/北京文化/科技/社会责任）。"}, {"time": "下午 14:00—15:30", "subject": "物理", "type": "专项", "kp": "热学+电磁学综合计算", "dur": 90, "content": "热学计算综合：Q=cmΔt，热机效率η=W有/Q总，Q=mq燃料；串并联+欧姆定律+电功率链式计算2道大题（每题4-5小问）；整理所有热学和电学公式卡，能默写全部公式。"}, {"time": "下午 15:30—17:00", "subject": "英语", "type": "专项", "kp": "书面表达四类格式", "dur": 90, "content": "书面表达格式：整理邮件/通知/倡议书/看图作文4类开头结尾模板；整理万能过渡句10条（表递进/转折/总结）；限时20min写1篇邮件类书面表达，用评分标准（内容/语言/格式）自评修改。"}, {"time": "晚上 19:30—21:30", "subject": "数学", "type": "专项", "kp": "统计概率+综合解答题", "dur": 120, "content": "统计概率：方差公式，频率直方图，古典概型系统列举法；做2025年真题统计情境题；完成1套数学解答题17-25题（限时75min），重点练方程应用题和函数应用题完整格式。"}, {"time": "晚上 21:30—23:10", "subject": "综合", "type": "总结", "kp": "第二周总结·第三周预习", "dur": 100, "content": "【21:30—22:30】整理第二周学习情况：每科写出「本周最大收获」和「仍需加强」各1条；整理英语「还需强化的3个语法点」留下周攻克。\n\n【22:30—23:10】预习下周几何：全等三角形4种判定（SAS/ASA/AAS/SSS），「SSA不能判断全等！」；辅助线常用思路（连中点/延长线/过点作平行线）。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：常考同义词辨析10组（look/watch/see/observe；speak/talk/say/tell；begin/start；bring/take/carry；find/discover；use/employ；think/consider；know/understand；want/wish/hope；help/assist）。每组写出用法区别，考试中最容易混的是哪一个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "3/30", "w": "周日", "t": "we", "bn": "周日 · 作文+错题+几何预习 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:00", "subject": "综合", "type": "回顾", "kp": "第二周❗错题全部重做", "dur": 60, "content": "重做本周所有❗错题（不看答案）；检查：①二次函数——三种情况都讨论了吗？②英语从句——语序改陈述句了吗？③物理电路——单位统一了吗？④语文——扣原文关键词了吗？制作「第二周总结错题卡」。"}, {"time": "上午 10:00—11:30", "subject": "语文", "type": "写作", "kp": "限时作文①", "dur": 90, "content": "【限时作文训练①】审题15min（列提纲+确定立意+选2个素材）→写作65min（不少于600字，不停笔）；参考北京近3年中考作文题目；写完自评：开头点题？两处细节描写？结尾升华主旨？有错别字吗？"}, {"time": "下午 14:00—15:30", "subject": "物理", "type": "预习", "kp": "光学预习", "dur": 90, "content": "预习下周光学：光沿直线传播（影子/日月食/小孔成像）；反射定律（入射角=反射角）；平面镜成像4大特点（等大/虚像/等距/左右互换）；折射（空气→水，折射角<入射角）；凸透镜3条特殊光线。"}, {"time": "下午 15:30—17:00", "subject": "数学", "type": "预习", "kp": "几何全等·相似预习", "dur": 90, "content": "预习第三周：全等三角形4种判定（SAS/ASA/AAS/SSS）——明确「SSA不能判断全等」；相似判定（AA/SAS/SSS）；相似比k→周长比k→面积比k²；辅助线常用思路。"}, {"time": "晚上 19:30—23:10", "subject": "综合", "type": "预习", "kp": "下周规划+专项预习", "dur": 220, "content": "【19:30—21:00】全等相似入门：做3道基础全等证明题，练习写完整证明格式（∵…∴…每步写理由，用括号注明定理名称）。\n\n【21:00—22:30】电与磁预习：奥斯特实验（电流磁效应）；通电螺线管右手定则；电动机原理（电能→机械能）vs发电机（机械能→电能）。\n\n【22:30—23:10】确认下周目标：几何最难，每天保证完整证明格式练习；实验操作10分争取全拿。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：词根词缀联想20个。前缀：un-/dis-/re-/pre-/over-/under-各举3词；后缀：-ful/-less/-ness/-tion/-ment/-ly各举3词；词根：dict(说)/port(带)/struct(建)/vis(看)/fac(做)/aud(听)各举2词。建立词汇网络，一个词根能衍生出多个单词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}]}, {"l": "第三周", "s": "难点突破", "th": "#40916C", "li": "#95D5B2", "dt": "3/31—4/6", "fo": ["数：几何综合（全等/相似/圆/解直角三角形）", "语：作文专项+综合性学习", "英：被动语态·used to·口语备考", "物：光学·电与磁·实验操作（10分）"], "tip": "难点周：几何证明每步必须写理由（括号标注定理名称），不写理由不给分！作文必须整篇限时写完，只列提纲等于没有练习。物理实验操作是2025新增10分，这是稳拿分，认真对待！", "days": [{"d": "3/31", "w": "周一", "t": "wd", "bn": "课堂→语文+数学+英语 | 英语由彭旭老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "巩固", "kp": "全等三角形判定条件", "dur": 35, "content": "数学课刚上完→午休消化：默写全等三角形4种判定（SAS/ASA/AAS/SSS），明确「SSA和AAA不能判断全等」；想清楚辅助线添加3种常见思路（连中点/延长线/过点作平行线）。"}, {"time": "在校晚自习 18:30—19:30", "subject": "语文", "type": "专项", "kp": "作文开头5种方式", "dur": 60, "content": "写作专项：「作文开头5种方式」各写出示例句（环境描写开头/名句引用开头/设悬问开头/叙事入手/哲理抒情开头）；整理「结尾升华方式」3种；审题训练：2道题各限时10min完成审题+列提纲。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "全等三角形证明格式", "dur": 60, "content": "全等三角形证明专项：做3道中等难度证明题，每题写完整（∵…∴…格式，每步理由用括号注明定理名称，缺一步扣一步的分）；重点练习「添辅助线→证全等→得结论」的逻辑链。"}, {"time": "回家专项 21:30—23:10", "subject": "物理", "type": "主攻", "kp": "光学：反射·折射·凸透镜", "dur": 100, "content": "今天无物理课，物理是回家后唯一主攻。\n\n【21:30—22:20 反射折射50min】光的直线传播（影子/日月食/小孔成像）；反射定律（入射角=反射角，法线平分）；平面镜成像4特点；折射规律（空气→水折射角变小；水→空气折射角变大）；做5道光路作图题（用直尺，标角度）。\n\n【22:20—23:10 凸透镜50min】三条特殊光线画法；成像三段：u>2f→实像缩小倒置，f<u<2f→实像放大倒置，u<f→虚像放大正立；做4道成像判断+1道作图题。", "tip": "📸 凸透镜记忆口诀：「一倍焦距分虚实，二倍焦距分大小」——背下来所有情况都能推！"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：动作动词20个（achieve/accomplish/enhance/demonstrate/pursue/obtain/maintain/establish/contribute/develop/overcome/transform/generate/implement/evaluate/investigate/identify/analyze/monitor/assess）。每个词写出1个中考常见例句，重点记住与考试写作相关的动词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/1", "w": "周二", "t": "wd", "bn": "课堂→数学×2+物理 | 体育课后辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "预习", "kp": "电与磁预习", "dur": 35, "content": "下午有物理实验课→午休预习：奥斯特实验（电流周围存在磁场）；通电螺线管右手定则（四指弯向电流方向，大拇指指向N极）；电动机基本原理（磁场对通电导线的安培力）；带着「为什么磁铁能吸铁不能吸铝」进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日实验课消化", "dur": 60, "content": "今天有物理实验→晚自习消化：整理今日实验步骤；电与磁综合：发电机（机械能→电能）vs电动机（电能→机械能）；法拉第电磁感应（导体切割磁力线感生电流）；做4道电与磁判断分析题。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "专项", "kp": "相似三角形判定·面积比", "dur": 60, "content": "相似三角形：AA/SAS/SSS判定；相似比k→对应边=k，周长=k，面积=k²；做3道中等难度相似题，注意「写出相似比」这一步；精讲2025年真题第27题（旋转+相似综合）解题路径。"}, {"time": "回家专项 21:30—23:10", "subject": "语文", "type": "主攻", "kp": "限时作文+文言文翻译", "dur": 100, "content": "今天无语文课，语文是回家后唯一主攻。\n\n【21:30—23:00 限时作文90min】【限时作文②】审题10min→写作70min（不少于600字，不停笔）；严格计时，不允许涂改超过5处；写完10min自评（开头吸引力/两处细节/结尾升华/错别字），修改开头+结尾。\n\n【23:00—23:10 文言10min】快速复习本周重点文言句子翻译，重做3道易错文言虚词选择题。", "tip": "✍️ 作文必须整篇写完计时才有意义——只列提纲等于0练习！"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：高频形容词/副词20个（significant/outstanding/remarkable/essential/effective/practical/creative/flexible/confident/determined/beneficial/challenging/comfortable/reasonable/responsible/independent/enthusiastic/passionate/innovative/grateful）。在脑中为每个词配一个「画面」帮助记忆。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/2", "w": "周三", "t": "wd", "bn": "课堂→语文+英语+物理 | 语文由张经娇老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "预习", "kp": "解直角三角形", "dur": 35, "content": "今天数学无课→午休自学预习：sinA=对边/斜边，cosA=邻边/斜边，tanA=对边/邻边；记住30°/45°/60°的特殊值表（必须默写）；理解「仰角/俯角」题目的建模思路：先画直角三角形，标已知量。"}, {"time": "在校晚自习 18:30—19:30", "subject": "英语", "type": "巩固", "kp": "今日英语课+被动语态", "dur": 60, "content": "今天有英语课→晚自习消化+深化：整理今日英语课笔记；被动语态各时态（am/is/are/was/were/will be/have been+done）；含情态动词的被动（should be done）；主动↔被动转换练习10道。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "语文老师已辅导·综合性学习", "dur": 60, "content": "语文老师课后已辅导→晚自习补强综合性学习：拟写标语（对偶句/号召句）；图表分析（读图→找规律→写结论）；语言连贯排序；语言应用场景（介绍/推荐/说明）；做3道综合性学习题。"}, {"time": "回家专项 21:30—23:10", "subject": "数学", "type": "主攻", "kp": "解直角三角形·圆的综合", "dur": 100, "content": "语文已辅导，数学是回家后唯一主攻。\n\n【21:30—22:20 解直角三角形50min】建模三步（画图→标已知→列方程）；做3道仰角/俯角综合应用题（「先画图」是第一步，图画对了题就解出来了）；整理三角函数值速记表。\n\n【22:20—23:10 圆的综合50min】圆周角定理（圆周角=½圆心角）；直径所对圆周角=90°；切线判定（半径⊥切线）+切线长定理；做3道综合圆题；分析2025年压轴第28题结构——第(1)(2)题是常规考点，务必拿满。", "tip": "📐 解直角三角形：「先画图」是第一步，图画对了，sinA/cosA/tanA选哪个自然就清楚了。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：名词与固定搭配20组（make progress/make efforts/pay attention/take measures/have access to/gain experience/play a role/achieve goals/face challenges/build confidence/develop habits/improve skills/expand knowledge/solve problems/share ideas/express feelings/show respect/provide support/reach agreement/set examples）。整组记忆，不要拆开。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/3", "w": "周四", "t": "wd", "bn": "课堂→物理+语文×2+数学 | 数学由轩宇彤老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "语文", "type": "预习", "kp": "综合性学习·拟标语", "dur": 35, "content": "下午两节语文→午休准备综合性学习：拟写标语（对偶句式/号召句式各写1例）；图表分析题解题步骤（看标题→看坐标/图例→找趋势→写结论）；带着「今天课上对答的格式模板」进课堂。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "专项", "kp": "重点实验操作（10分）", "dur": 60, "content": "物理实验操作（2025新增10分，稳拿！）：①伏安法测电阻：电路图（电流表与R串联，电压表与R并联），滑动变阻器保护电路的原因，实验误差分析；②测液体密度：天平+量筒步骤（先测质量再测体积！），注意事项。整理到实验笔记本，每步都说出「为什么这样做」。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "今日语文课深化·作文升格", "dur": 60, "content": "今天两节语文→晚自习加深：整理今日语文课内容；作文升格练习：修改上周作文开头（改为环境描写开头）+结尾（改为回扣标题+点明主旨）；积累5个精彩语段/名句用于写作备用。"}, {"time": "回家专项 21:30—23:10", "subject": "英语", "type": "主攻", "kp": "被动语态·used to·口语备考", "dur": 100, "content": "数学已辅导，英语是回家后唯一主攻（对应语法圈九年级最外层）。\n\n【21:30—22:20 语法50min】被动语态各时态变化（含情态动词被动）；used to do（过去习惯）vs be used to doing（习惯于）；反意疑问句（前肯后否/前否后肯，注意特殊情况）；主从句时态一致规则；做20道辨析题。\n\n【22:20—23:10 口语备考50min】5个话题框架（个人经历/北京文化/环保/健康生活/科技发展）各准备3句核心表达；「描述图片」固定模式；高频口语短语15个。", "tip": "🎤 英语口语40分：熟悉话题框架+语言流畅即可，不要背死稿，自然流露比背诵效果好得多。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：逻辑连接词20个（however/therefore/meanwhile/furthermore/nevertheless/consequently/additionally/specifically/generally/basically/eventually/gradually/obviously/surprisingly/fortunately/unfortunately/apparently/particularly/significantly/ultimately）。每个写出一句完整例句，明天书面表达时尝试用到2个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/4", "w": "周五", "t": "fri", "bn": "周五 6:00到家 → 5小时大练习 18:30—23:10", "note": "6:00到家→18:30开始→23:10最后一个任务结束→背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "主攻", "kp": "电与磁·实验操作2", "dur": 35, "content": "今天无物理课→午休主攻实验操作：回顾「伏安法测电阻」步骤并默写电路图；「探究浮力大小」：弹簧测力计法步骤（空气中测重力→浸入液体测拉力→F浮=G-F拉）；记住每个实验的「注意事项第一条」。"}, {"time": "回家 18:30—19:15", "subject": "综合", "type": "回顾", "kp": "本周❗错题回顾", "dur": 45, "content": "整理本周❗错题：几何证明（理由写全了吗）、物理光学（作图用直尺了吗）、英语被动语态（时态对了吗）、语文作文（开头结尾升格了吗）。把未解决的❗题写在便利贴上周六专攻。"}, {"time": "回家 19:15—20:45", "subject": "数学", "type": "模拟", "kp": "数学压轴题专项", "dur": 90, "content": "完成一套数学模拟的第26-28题解答题（压轴三题，限时60min）；对卷重点分析：哪一步骤卡住了？缺什么知识或方法？整理「压轴题得分策略」：第(1)小题必须全对，第(2)小题争取50%分，第(3)小题有思路就好。"}, {"time": "回家 20:45—22:15", "subject": "物理", "type": "专项", "kp": "电磁+实验操作综合", "dur": 90, "content": "电与磁综合：发电机/电动机/电磁感应/电磁波各1道；家庭电路断路/短路分析2道；实验操作综合练习：①伏安法测电阻 ②测液体密度，能做到「每步骤说出为什么」。"}, {"time": "回家 22:15—23:10", "subject": "英语", "type": "专项", "kp": "书面表达完整练习", "dur": 55, "content": "限时20min写1篇书面表达（邮件类或倡议书类）；对照评分标准（内容/语言/格式）自评；整理「书面表达高分句型」5个；用剩余时间回顾本周口语话题框架，确认5个话题都有内容可说。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "回顾本周在阅读/完形填空中遇到的生词（整理单词本，把做错的题目中的生词抄下来），加上5个2025年北京中考真题阅读中出现的高频词，共20个词。用「图像联想法」重记本周忘记的词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/5", "w": "周六", "t": "we", "bn": "周六全天 · 几何大练+三类阅读+物理对卷+英语综合 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:00", "subject": "物理", "type": "对卷", "kp": "本周物理错题专攻", "dur": 60, "content": "专攻本周物理❗错题（光学/电磁/实验）；逐题分析失分：公式错/代值错/单位错/步骤缺哪步；重新整理「实验操作必考步骤」——把4个实验（伏安法/测密度/探究浮力/凸透镜成像）每步骤写在A5纸上，贴到桌前。"}, {"time": "上午 10:00—12:00", "subject": "数学", "type": "专项", "kp": "几何综合大练", "dur": 120, "content": "几何综合训练（几何占45.5%！）：完成1套几何专项（全等证明1题/相似1题/解直角三角形1题/圆1题），限时70min；格式规范：∵∴格式，每步理由括号注明定理名称；整理「几何辅助线添加手册」（过中点/过特殊点作平行线/延长特殊线段各1例）。"}, {"time": "下午 14:00—15:30", "subject": "语文", "type": "专项", "kp": "三类阅读综合训练", "dur": 90, "content": "记叙文+说明文+议论文各1篇，限时60min；逐题分析：找到「定位句」了吗？用了「原文关键词」了吗？论证方式/说明方法判断正确了吗？整理「本周做错最多的题型」，第四周专攻。"}, {"time": "下午 15:30—17:00", "subject": "英语", "type": "专项", "kp": "阅读+完形+写作综合", "dur": 90, "content": "做2篇阅读+1篇完形（限时45min）；精讲所有错题；限时20min写1篇书面表达，对照评分标准（内容/语言/格式）自评；整理「书面表达高分句型」5个。"}, {"time": "晚上 19:30—21:30", "subject": "数学", "type": "模拟", "kp": "数学全真模拟·第二套", "dur": 120, "content": "【数学全真模拟·第二套】（100分，限时120min），按考场规范不翻书；对卷后分析第一套和第二套模拟的分差：在哪些题型上得到了进步？哪些还需要继续加强？整理「最终备战清单」。"}, {"time": "晚上 21:30—23:10", "subject": "综合", "type": "总结", "kp": "第三周总结·冲刺单准备", "dur": 100, "content": "【21:30—22:30】物理全科公式大复习：热学/电学/力学/光学全部公式默写在一张纸上，写不出来的查书后重写；口述4个重点实验步骤。\n\n【22:30—23:10】整理「第四周专攻清单」：每科列出仍有困难的❗题；评估四大数学题型（代数/函数/几何/统计）各还缺几分。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：常考同义词辨析10组（look/watch/see/observe；speak/talk/say/tell；begin/start；bring/take/carry；find/discover；use/employ；think/consider；know/understand；want/wish/hope；help/assist）。每组写出用法区别，考试中最容易混的是哪一个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/6", "w": "周日", "t": "we", "bn": "周日 · 作文升格+总结+冲刺单制作 · 23:30睡", "note": "全天分段学习→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "上午 9:00—10:30", "subject": "语文", "type": "写作", "kp": "作文升格+第三篇", "dur": 90, "content": "修改本周两篇作文：重点改写开头（换成更有吸引力的方式）+增加2处细节描写（动作/神态/心理）+改写结尾（回扣标题+点明主旨）；写第三篇作文审题+提纲（不写正文，练审题速度）。"}, {"time": "上午 10:30—12:00", "subject": "综合", "type": "回顾", "kp": "第三周全面错题回顾", "dur": 90, "content": "数学几何证明（理由格式规范了吗？）；物理光学&电磁（作图步骤规范了吗？）；英语被动语态（时态正确了吗？）；语文阅读（关键词找到了吗？）；将仍有困难的❗题整理到「第四周专攻清单」。"}, {"time": "下午 14:00—15:30", "subject": "物理", "type": "专项", "kp": "物理全科公式+实验口述", "dur": 90, "content": "物理全科公式默写：热学（Q=cmΔt/Q=mq/效率）；电学（I=U/R/P=UI=I²R=U²/R/Q=I²Rt）；力学（p=F/S/p=ρgh/F浮/W=Fs/P=W/t）；光学（反射/折射/凸透镜）；口述4个重点实验步骤，每步骤能说出「为什么」。"}, {"time": "下午 15:30—17:00", "subject": "数学", "type": "专项", "kp": "统计概率+综合回顾", "dur": 90, "content": "方差公式和意义（方差=0代表什么？）；频率直方图计算；古典概型系统列举法；做4道统计题；评估四大题型（代数/函数/几何/统计）各还缺几分，第四周定向补漏。"}, {"time": "晚上 19:30—21:30", "subject": "英语", "type": "模拟", "kp": "英语综合模拟", "dur": 120, "content": "【英语笔试全真模拟】（60分，限时60min），书面表达认真写完；对卷分析：阅读失分原因（词汇？定位？推断？）；完形失分原因（逻辑？衔接词？）；书面表达得分情况（内容/语言/格式各几分）。"}, {"time": "晚上 21:30—23:10", "subject": "综合", "type": "备战", "kp": "冲刺提醒单制作", "dur": 100, "content": "制作「一模冲刺A4提醒单」：数学（5个公式易错点）+语文（5个默写坑字+3条阅读答题要诀）+英语（5个语法易混点+3个写作句型）+物理（5个公式+实验要点）；写在一张A4纸两面，放进书包。\n\n心态调整：三周已覆盖全部考点，第四周是验收+调状态，不需要再学新东西，相信自己！"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚专题：词根词缀联想20个。前缀：un-/dis-/re-/pre-/over-/under-各举3词；后缀：-ful/-less/-ness/-tion/-ment/-ly各举3词；词根：dict(说)/port(带)/struct(建)/vis(看)/fac(做)/aud(听)各举2词。建立词汇网络，一个词根能衍生出多个单词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}]}, {"l": "第四周", "s": "冲刺模拟", "th": "#52B788", "li": "#D8F3DC", "dt": "4/7—4/11", "fo": ["全科全真模拟（按考场标准答题）", "依模拟结果针对性补漏", "考前心态与状态调整", "最后一天轻松备战+23:30早睡"], "tip": "最后一周：模拟意义不在于分数，而在于找失分规律。每次模拟后的对卷分析比做题本身更重要。最后一天不刷任何难题，保存最佳状态，相信这四周的积累！", "days": [{"d": "4/7", "w": "周一", "t": "wd", "bn": "课堂→语文+数学+英语 | 英语由彭旭老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "数学", "type": "回顾", "kp": "压轴题解题策略", "dur": 35, "content": "翻阅前3周数学错题本，用10min过一遍高频错题；重点复习「二次函数最值分类讨论」和「几何证明格式」两个最易失分点；确认「第26/27/28题各能拿几分」的预期。"}, {"time": "在校晚自习 18:30—19:30", "subject": "语文", "type": "专项", "kp": "默写冲刺·坑字最终版", "dur": 60, "content": "名篇默写最终冲刺：把坑字清单上所有字连写5遍；全部篇目过一遍，用手指点每个坑字，脑中默想笔画；做一套默写专项检测（10句），力争满分。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "查漏", "kp": "数学薄弱点定向补漏", "dur": 60, "content": "依据前几周模拟失分清单，挑2-3个最薄弱知识点专项补漏；每个薄弱点做2-3道题，精做精析；不刷大量新题；把数学核心公式默写在一张纸上，检查哪个写不出来。"}, {"time": "回家专项 21:30—23:10", "subject": "物理", "type": "模拟", "kp": "物理综合模拟·力学+热学", "dur": 100, "content": "今天无物理课，物理综合模拟。\n\n【21:30—22:20 力学模拟50min】力学+压强+浮力专题（约20分题量），限时40min；对卷检查每道计算题「公式→代值→单位→答」4步是否完整。\n\n【22:20—23:10 热学模拟50min】热学专题（比热容/物态变化/热机效率，约15分）；对卷后整理失分点清单，周三补漏。", "tip": "⚡ 最后一周做模拟：格式规范比答对更重要。每步骤写完整，即使答案算错也能拿步骤分。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：动作动词20个（achieve/accomplish/enhance/demonstrate/pursue/obtain/maintain/establish/contribute/develop/overcome/transform/generate/implement/evaluate/investigate/identify/analyze/monitor/assess）。每个词写出1个中考常见例句，重点记住与考试写作相关的动词。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/8", "w": "周二", "t": "wd", "bn": "课堂→数学×2+物理 | 体育课后辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "物理", "type": "预习", "kp": "物理综合模拟·电学", "dur": 35, "content": "下午有物理课→午休同时巩固：回顾昨晚物理模拟失分点；欧姆定律+电功率综合计算预热2道题；确认「实验操作10分」的每个步骤都还记得。"}, {"time": "在校晚自习 18:30—19:30", "subject": "物理", "type": "巩固", "kp": "今日物理课消化", "dur": 60, "content": "今天有物理课→晚自习消化：整理今日物理笔记；电学综合最后巩固（串并联+欧姆+电功率链式计算）；实验操作步骤最后强化（伏安法/测密度各默写一遍步骤）。"}, {"time": "在校晚自习 19:30—20:30", "subject": "数学", "type": "模拟", "kp": "数学大题模拟分析", "dur": 60, "content": "完成一套数学模拟的第17-25题解答题部分（限时50min）；对卷分析：哪类应用题失分？步骤格式规范了吗？整理「解答题书写规范清单」：方程要写解，证明要写∵∴，作图要标尺规。"}, {"time": "回家专项 21:30—23:10", "subject": "语文", "type": "主攻", "kp": "语文备战·答题模板最终", "dur": 100, "content": "今天无语文课，语文是回家后唯一主攻。\n\n【21:30—22:20 答题模板50min】三类现代文答题模板快速回顾（各类型各写1道范例答案）；文言文重点实词/虚词最后梳理；综合性学习题型格式确认；名篇默写「最后10个不确定的字」荧光笔标注。\n\n【22:20—23:10 模拟50min】完成一篇语文阅读综合（记叙文+文言文各1篇，限时40min）；对卷精析。", "tip": "📖 考场答题：先看题目再读文章，带着问题找答案，定位句划出来再组织语言。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：高频形容词/副词20个（significant/outstanding/remarkable/essential/effective/practical/creative/flexible/confident/determined/beneficial/challenging/comfortable/reasonable/responsible/independent/enthusiastic/passionate/innovative/grateful）。在脑中为每个词配一个「画面」帮助记忆。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/9", "w": "周三", "t": "wd", "bn": "课堂→语文+英语+物理 | 语文由张经娇老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "英语", "type": "对卷", "kp": "英语薄弱点最后梳理", "dur": 35, "content": "今天有英语课→午休准备：回顾前几周英语错题中最高频的语法错误（宾语从句语序/被动语态时态/定语从句关系词）；整理「英语语法最易错10条」便利贴，贴到桌上。"}, {"time": "在校晚自习 18:30—19:30", "subject": "英语", "type": "查漏", "kp": "英语语法最后补漏", "dur": 60, "content": "今天有英语课→晚自习深化：依据前几周错题，重点复习失分最多的语法点；做10道针对性练习题；回顾书面表达4类格式和10个过渡句；确认「考场写作时用哪3个高分句型」。"}, {"time": "在校晚自习 19:30—20:30", "subject": "语文", "type": "专项", "kp": "语文老师已辅导·综合备战", "dur": 60, "content": "语文老师课后已辅导→晚自习补强：整理「语文最后备考要点」（默写坑字/阅读答题格式/作文选材）；快速浏览名著导读考点；做2道综合性学习题（语言运用类）。"}, {"time": "回家专项 21:30—23:10", "subject": "数学", "type": "查漏", "kp": "数学薄弱点专项攻克", "dur": 100, "content": "语文已辅导，数学是回家后唯一主攻，定向补漏。\n\n依据第一套到第三套模拟的失分清单，攻克最薄弱的2-3个知识点（如「分式方程增根验根」「二次函数与几何综合」「全等证明缺步骤」），每个知识点做2-3道专项题，精做精析；不刷大量新题；整理「数学最终公式手册」——把所有公式默写在一张纸上，确认哪个写不出来。", "tip": "📐 最后一周：不追难题，把「会的题」全部做对比什么都重要。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：名词与固定搭配20组（make progress/make efforts/pay attention/take measures/have access to/gain experience/play a role/achieve goals/face challenges/build confidence/develop habits/improve skills/expand knowledge/solve problems/share ideas/express feelings/show respect/provide support/reach agreement/set examples）。整组记忆，不要拆开。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/10", "w": "周四", "t": "wd", "bn": "课堂→物理+语文×2+数学 | 数学由轩宇彤老师辅导", "note": "放学回家·洗漱后 21:30开始→23:10专项→23:10—23:30睡前背单词→23:30睡觉", "tasks": [{"time": "午休 12:00—12:35", "subject": "语文", "type": "轻度", "kp": "默写最后激活", "dur": 35, "content": "下午两节语文→午休最后检查：把名篇默写「坑字清单」过1遍（用手指点每个坑字，脑中默想笔画）；这5分是最容易保住的分，最后检查很重要；不背新内容，只激活记忆。"}, {"time": "在校晚自习 18:30—19:30", "subject": "语文", "type": "对卷", "kp": "语文模拟完整对卷", "dur": 60, "content": "今天两节语文→晚自习做一套语文模拟（100分，限时70min，完成阅读+默写部分）；对卷重点分析：默写扣了哪个字？阅读答题有没有「关键词」？综合性学习格式正确了吗？"}, {"time": "在校晚自习 19:30—20:30", "subject": "综合", "type": "查漏", "kp": "四科最终查漏", "dur": 60, "content": "数学已辅导→晚自习四科最后查漏：数学翻看「高危题型清单」；语文检查「坑字清单」；英语翻看「语法最易错10条」便利贴；物理确认实验操作步骤；制作最终版「一模冲刺提醒单」更新版。"}, {"time": "回家专项 21:30—23:10", "subject": "英语", "type": "主攻", "kp": "英语口语+写作最后备战", "dur": 100, "content": "数学已辅导，英语是回家后唯一主攻，最后备战。\n\n【21:30—22:20 口语备战50min】朗读5个话题框架3遍保持语感；口述每个话题「3句核心表达」；练习「描述图片」固定模式，确保流畅自然，不背死稿。\n\n【22:20—23:10 写作备战50min】回顾书面表达4类格式；在草稿纸上快速写出「邮件类开头段」和「倡议书类结尾段」各1个，保持手感；整理考场写作策略（先列1分钟提纲，再动笔）。", "tip": "🎤 口语考试技巧：语速适中，不要太快（显得紧张），说错了也不要停下来，继续往前说。"}, {"time": "睡前背单词 23:10—23:30", "subject": "英语", "type": "背单词", "kp": "每日词汇积累（20min）", "dur": 20, "content": "今晚主题：逻辑连接词20个（however/therefore/meanwhile/furthermore/nevertheless/consequently/additionally/specifically/generally/basically/eventually/gradually/obviously/surprisingly/fortunately/unfortunately/apparently/particularly/significantly/ultimately）。每个写出一句完整例句，明天书面表达时尝试用到2个。", "tip": "📖 背单词铁律：不要追求数量，20min认认真真记20个，第二天早上醒来先默一遍。比临时突击强10倍。"}]}, {"d": "4/11", "w": "周五", "t": "fri", "bn": "一模前最后一天！轻松收心，早睡！", "note": "今天轻松学习，23:30前入睡", "tasks": [{"time": "午休 12:00—12:35", "subject": "综合", "type": "轻度", "kp": "公式激活", "dur": 35, "content": "【轻松备战】在一张白纸上默写数学核心公式（因式分解/函数/三角/圆）；发现写不出来的，翻书看3秒记住；不做任何难题，只是「确认我都记得」的自信感。"}, {"time": "回家 18:30—19:30", "subject": "综合", "type": "轻度", "kp": "四科公式激活记忆", "dur": 60, "content": "到家吃饭休息后开始，轻松为主。四科公式各在白纸上过一遍：数学（因式分解/函数/三角/圆）；物理（力学/热学/电学/光学）；英语（时态/从句/被动语态各写1个示例句）；语文（坑字清单最后一遍）。发现遗漏的翻书看3秒，合上再写——不学任何新东西。"}, {"time": "回家 19:30—20:30", "subject": "综合", "type": "轻度", "kp": "冲刺单浏览·热身题", "dur": 60, "content": "慢慢浏览「冲刺A4提醒单」，不背新内容，只激活记忆；做3道简单热身题（数学基础计算2道+物理简单判断1道），保持手感；绝不做任何难题；把提醒单折叠放进书包。"}, {"time": "回家 20:30—21:30", "subject": "综合", "type": "备战", "kp": "考前检查·心态调整", "dur": 60, "content": "✅ 逐一检查书包：准考证、身份证（或户口本）、2B铅笔×2+备用、橡皮、圆规、直尺30cm、黑色中性笔×3\n✅ 确认考场位置和交通路线，设好明天闹钟\n✅ 不刷任何新题，不看任何新内容\n✅ 心态：四周已系统复习了语数英物全部考点，该会的都会了，状态是这一个月以来最好的\n✅ 23:00前入睡，保证充足睡眠，明天全力以赴！"}, {"time": "睡前背单词 21:30—21:50", "subject": "英语", "type": "背单词", "kp": "睡前最后背单词", "dur": 20, "content": "最后一次睡前背单词：翻看整个月积累的单词本，只看不背，激活记忆；挑出5个最不确定的词，看2遍就好；不追求新单词，只是确认「我都认识」；放下书本，带着满满的自信准备入睡。", "tip": "🌙 今晚睡前不背新词——激活已学过的词汇，保持平静心态，早点入睡。明天考场上，你会发现自己比想象中更厉害！"}]}]}]};
+const SJ = {
+  '数学':{i:'📐',c:'var(--mc)',bg:'var(--mbg)',b:'var(--mb)'},
+  '语文':{i:'📖',c:'var(--lc)',bg:'var(--lbg)',b:'var(--lb)'},
+  '英语':{i:'🌍',c:'var(--ec)',bg:'var(--ebg)',b:'var(--eb)'},
+  '物理':{i:'⚡',c:'var(--pc)',bg:'var(--pbg)',b:'var(--pb)'},
+  '综合':{i:'🔄',c:'var(--xc)',bg:'var(--xbg)',b:'var(--xb)'},
+};
+const TP = {
+  '专项':{bg:'#F5F3FF',c:'#5B21B6',l:'专项深耕'},
+  '主攻':{bg:'#FFFBEB',c:'#92400E',l:'今晚主攻'},
+  '巩固':{bg:'#EFF6FF',c:'#1E40AF',l:'课后巩固'},
+  '模拟':{bg:'#FFF1F2',c:'#991B1B',l:'全真模拟'},
+  '对卷':{bg:'#ECFDF5',c:'#065F46',l:'对卷分析'},
+  '回顾':{bg:'#FEFCE8',c:'#713F12',l:'错题回顾'},
+  '总结':{bg:'#EDE9FE',c:'#4C1D95',l:'周末总结'},
+  '预习':{bg:'#F0FDF4',c:'#14532D',l:'提前预习'},
+  '写作':{bg:'#FDF2F8',c:'#831843',l:'限时写作'},
+  '查漏':{bg:'#EFF6FF',c:'#1D4ED8',l:'查漏补缺'},
+  '备战':{bg:'#F8FAFC',c:'#334155',l:'考前备战'},
+  '轻度':{bg:'#F0FDF4',c:'#166534',l:'轻松复习'},
+  '背单词':{bg:'#FFFBEB',c:'#92400E',l:'睡前背单词'},
+};
+const SLOT = {"午休": "🌤 午休时间", "在校晚自习": "🏫 在校晚自习", "回家": "🏠 回家后", "回家专项": "🏠 回家专项", "上午": "☀️ 上午", "下午": "🌇 下午", "晚上": "🌙 晚上", "睡前背单词": "📖 睡前背单词"};
+
+let CW=0,CD=0;
+function sW(w){CW=w;CD=0;render();}
+function sD(d){CD=d;rDay();}
+function fd(m){const h=Math.floor(m/60),r=m%60;return h&&r?h+'h'+r+'m':h?h+'h':r+'m'}
+
+function render(){
+  document.querySelectorAll('.wt').forEach((el,i)=>el.classList.toggle('active',i===CW));
+  const wk=DATA.weeks[CW];
+  const ic=['📐','📖','🌍','⚡'];
+  const wf=document.getElementById('wfocus');
+  wf.style.borderLeftColor=wk.th;
+  wf.innerHTML='<div class="wfl" style="color:'+wk.th+'">本周四科主攻方向 · '+wk.dt+'</div><div class="wfg">'+
+    wk.fo.map((f,i)=>'<div class="wfi" style="background:'+wk.li+';color:'+wk.th+'"><span>'+ic[i]+'</span><span>'+f+'</span></div>').join('')+'</div>';
+  const dr=document.getElementById('dtabs');
+  dr.innerHTML=wk.days.map((d,i)=>'<button class="dt'+(d.t==='we'?' we':d.t==='fri'?' fri':'')+(i===CD?' active':'')+'" style="'+(i===CD?'background:'+wk.th+';box-shadow:0 3px 12px rgba(0,0,0,.2);border-color:transparent;color:white':'')+'" onclick="sD('+i+')">'+d.w+'<span class="dd">'+d.d+'</span>'+(d.t==='we'||d.t==='fri'?'<span class="wtag">'+(d.t==='fri'?'周五':'周末')+'</span>':'')+'</button>').join('');
+  rDay();
+}
+
+function getSlotKey(t){
+  for(const k of Object.keys(SLOT)){
+    if(t.startsWith(k)) return k;
+  }
+  return '';
+}
+
+function rDay(){
+  document.querySelectorAll('.dt').forEach((el,i)=>{
+    const active=i===CD;
+    el.classList.toggle('active',active);
+    el.style.background=active?DATA.weeks[CW].th:'';
+    el.style.boxShadow=active?'0 3px 12px rgba(0,0,0,.2)':'';
+    el.style.borderColor=active?'transparent':'';
+    el.style.color=active?'white':'';
+  });
+  const wk=DATA.weeks[CW],day=wk.days[CD];
+  const bn=document.getElementById('banner');
+  bn.style.cssText=day.bs;
+  bn.innerHTML=(day.t==='fri'?'🔥 ':day.t==='we'?'🌿 ':'📋 ')+'<strong>'+day.w+' '+day.d+'</strong> · '+day.bn;
+  document.getElementById('notebar').textContent='⏰ '+day.note;
+  
+  const tot={};
+  day.tasks.forEach(s=>tot[s.subject]=(tot[s.subject]||0)+(s.dur||60));
+  
+  // group tasks by slot
+  let prevSlot='';
+  let html='';
+  day.tasks.forEach((s,i)=>{
+    const sc=SJ[s.subject]||SJ['综合'],tc=TP[s.type]||TP['专项'];
+    const slotKey=getSlotKey(s.time);
+    if(slotKey && slotKey!==prevSlot){
+      const slotLabel=SLOT[slotKey]||slotKey;
+      html+='<div class="slot-div">'+slotLabel+'</div>';
+      prevSlot=slotKey;
+    }
+    const isVocab=s.type==='背单词';
+    const bdy=s.content.split('\n\n').map(p=>p.startsWith('【')||p.startsWith('✅')?'<div class="tipbox">'+p+'</div>':'<p>'+p+'</p>').join('');
+    html+='<div class="sb'+(isVocab?' vocab-card':'')+'" style="border-color:'+sc.b+';animation-delay:'+i*.06+'s">'
+      +'<div class="sbh"><div class="sbic" style="background:'+sc.bg+'">'+sc.i+'</div>'
+      +'<div class="sbm"><div class="sbtags"><span class="sbsj" style="color:'+sc.c+'">'+s.subject+'</span>'
+      +'<span class="tpill" style="background:'+tc.bg+';color:'+tc.c+'">'+tc.l+'</span>'
+      +'<span class="kpill">'+s.kp+'</span></div>'
+      +'<div class="sbtime">🕐 '+s.time+' · '+fd(s.dur||60)+'</div></div></div>'
+      +'<div class="sbb">'+bdy+(s.tip?'<div class="tipbox'+(isVocab?' vt':'')+'">'+s.tip+'</div>':'')+'</div></div>';
+  });
+  document.getElementById('sessions').innerHTML=html;
+  
+  document.getElementById('stats').innerHTML='<div class="stl">📊 今日学习时间分布（含背单词）</div>'+
+    Object.entries(tot).map(([s,m])=>{const sc=SJ[s]||SJ['综合'];return '<div class="sti"><div class="std" style="background:'+sc.b+'"></div><span class="stn" style="color:'+sc.c+'">'+s+'</span><span class="stt">'+fd(m)+'</span></div>';}).join('');
+  
+  const wt=document.getElementById('wtip');
+  wt.style.background='linear-gradient(135deg,'+wk.li+'60 0%,white 100%)';
+  wt.style.borderColor=wk.li;
+  wt.innerHTML='<div class="wtl" style="color:'+wk.th+'">💬 本周核心叮嘱</div><div class="wtb">'+wk.tip+'</div>';
+}
+render();
+
+
+// ═══════════════════════════════════════
+// COUNTDOWN
+// ═══════════════════════════════════════
+const EXAM_DATE = new Date('2026-04-18T08:00:00');  // 一模考试日期 4月18日
+
+function pad(n){return String(n).padStart(2,'0')}
+
+function tickCountdown(){
+  const now = new Date();
+  const diff = EXAM_DATE - now;
+  if(diff <= 0){
+    document.getElementById('cdUnits').style.display='none';
+    document.getElementById('cdDone').style.display='block';
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cdD').textContent = d;
+  document.getElementById('cdH').textContent = pad(h);
+  document.getElementById('cdM').textContent = pad(m);
+  document.getElementById('cdS').textContent = pad(s);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+// ═══════════════════════════════════════
+// JUMP TO TODAY
+// ═══════════════════════════════════════
+const PLAN_START = new Date('2026-03-17');
+const PLAN_END   = new Date('2026-04-17');
+
+function jumpToday(){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const start = new Date(PLAN_START); start.setHours(0,0,0,0);
+  const end   = new Date(PLAN_END);   end.setHours(0,0,0,0);
+
+  if(today < start){ sW(0); sD(0); scrollToContent(); return; }
+  if(today > end)  { sW(3); sD(4); scrollToContent(); return; }
+
+  const diffDays = Math.round((today - start)/86400000);
+  const weekIdx  = Math.min(3, Math.floor(diffDays/7));
+  const dayIdx   = diffDays % 7;
+  sW(weekIdx);
+  sD(Math.min(dayIdx, DATA.weeks[weekIdx].days.length-1));
+  scrollToContent();
+}
+
+function scrollToContent(){
+  setTimeout(()=>{
+    const el = document.getElementById('dayProgress');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+// ═══════════════════════════════════════
+// CHECKBOX PERSISTENCE
+// ═══════════════════════════════════════
+function storageKey(wi, di, ti){
+  return 'task_'+wi+'_'+di+'_'+ti;
+}
+
+function saveCheck(wi, di, ti, val){
+  try{ localStorage.setItem(storageKey(wi,di,ti), val?'1':'0'); }catch(e){}
+}
+
+function loadCheck(wi, di, ti){
+  try{ return localStorage.getItem(storageKey(wi,di,ti)) === '1'; }
+  catch(e){ return false; }
+}
+
+function clearToday(){
+  const wk = DATA.weeks[CW];
+  const day = wk.days[CD];
+  day.tasks.forEach((_,ti)=>{
+    try{ localStorage.removeItem(storageKey(CW,CD,ti)); }catch(e){}
+  });
+  renderChecklist();
+}
+
+function renderChecklist(){
+  const wk  = DATA.weeks[CW];
+  const day = wk.days[CD];
+  const body = document.getElementById('checklistBody');
+
+  body.innerHTML = day.tasks.map((t,ti)=>{
+    const id   = 'ck_'+CW+'_'+CD+'_'+ti;
+    const done = loadCheck(CW, CD, ti);
+    const subj = SJ[t.subject] || SJ['综合'];
+    return `<input type="checkbox" class="task-checkbox" id="${id}" ${done?'checked':''}
+      onchange="onCheck(${CW},${CD},${ti},this.checked)">
+    <label class="task-check-label" for="${id}">
+      <div class="check-box"></div>
+      <div style="flex:1">
+        <div class="check-text">${subj.i} ${t.subject} · ${t.kp}</div>
+        <div class="check-time">${t.time}</div>
+      </div>
+    </label>`;
+  }).join('');
+
+  updateProgress();
+}
+
+function onCheck(wi, di, ti, val){
+  saveCheck(wi, di, ti, val);
+  updateProgress();
+}
+
+function updateProgress(){
+  const wk  = DATA.weeks[CW];
+  const day = wk.days[CD];
+  const total = day.tasks.length;
+  const done  = day.tasks.filter((_,ti)=>loadCheck(CW,CD,ti)).length;
+  const pct   = total ? Math.round(done/total*100) : 0;
+
+  // ring
+  const circ = 138.2;
+  const offset = circ - (pct/100)*circ;
+  document.getElementById('dpFill').style.strokeDashoffset = offset;
+  document.getElementById('dpPct').textContent = pct+'%';
+
+  // ring color
+  const color = pct===100 ? 'var(--g4)' : pct>=50 ? 'var(--g3)' : 'var(--mb)';
+  document.getElementById('dpFill').style.stroke = color;
+
+  // text
+  const leftCount = total - done;
+  document.getElementById('dpTitle').textContent =
+    pct===100 ? '今日全部完成 🎉' : `已完成 ${done} / ${total} 项`;
+  document.getElementById('dpSub').textContent =
+    pct===100 ? '真棒！记得背单词再睡' :
+    pct===0   ? '打勾开始记录完成情况' :
+    `还剩 ${leftCount} 项，加油💪`;
+
+  // done banner
+  document.getElementById('dayDoneBanner').classList.toggle('show', pct===100);
+}
+
+// ═══════════════════════════════════════
+// PATCH render to also call renderChecklist
+// ═══════════════════════════════════════
+const _origRender = render;
+render = function(){
+  _origRender();
+  renderChecklist();
+};
+
+const _origRDay = rDay;
+rDay = function(){
+  _origRDay();
+  renderChecklist();
+};
+
+// Auto jump to today on first load
+(function(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(PLAN_START); start.setHours(0,0,0,0);
+  const end   = new Date(PLAN_END);   end.setHours(0,0,0,0);
+  if(today >= start && today <= end){
+    const diffDays = Math.round((today-start)/86400000);
+    const wi = Math.min(3, Math.floor(diffDays/7));
+    const di = Math.min(diffDays%7, DATA.weeks[wi].days.length-1);
+    CW=wi; CD=di;
+  }
+  render();
+})();
+
+</script>
+</body>
+</html>
